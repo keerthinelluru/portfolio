@@ -1,0 +1,96 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Edit Project{% endblock %}
+
+{% block content %}
+  <style>
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.2rem;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      font-size: 1rem;
+    }
+
+    input[type="file"] {
+      background: transparent;
+    }
+
+    img {
+      max-width: 150px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 2px solid #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      border-radius: 8px;
+      font-weight: bold;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #12c2e9, #f64f59);
+      transform: scale(1.05);
+    }
+
+    .current-image {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #eee;
+    }
+  </style>
+
+  <h2>Edit Project</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <label>Project Title</label>
+    <input type="text" name="title" value="{{ project[1] }}" required>
+
+    <label>Description</label>
+    <textarea name="description" rows="4" required>{{ project[2] }}</textarea>
+
+    <label>Project Link</label>
+    <input type="text" name="link" value="{{ project[3] }}">
+
+    <label>Project Image</label>
+    <input type="file" name="image" accept="image/*">
+    <input type="hidden" name="existing_image" value="{{ project[4] }}">
+
+    {% if project[4] %}
+      <div class="current-image">
+        <p>Current Image:</p>
+        <img src="{{ url_for('static', filename=project[4]) }}" alt="Current Project Image" />
+      </div>
+    {% endif %}
+
+    <button type="submit"><i class="fas fa-save"></i> Save Changes</button>
+  </form>
+{% endblock %}

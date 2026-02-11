@@ -1,0 +1,125 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Edit Hero Section{% endblock %}
+
+{% block content %}
+  <style>
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    form {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #ffcc70;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 10px #00ffffa1;
+    }
+
+    input[type="file"] {
+      padding: 8px;
+      background: transparent;
+    }
+
+    .current-preview {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #eee;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #12c2e9, #f64f59);
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: #1cb5e0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <h2>Edit Hero Section</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <label for="name">Name</label>
+    <input type="text" name="name" value="{{ content[1] }}" required>
+
+    <label for="email">Email</label>
+    <input type="email" name="email" value="{{ content[2] }}" required>
+
+    <label for="intro">Intro Description</label>
+    <textarea name="intro" rows="4" required>{{ content[3] }}</textarea>
+
+    <label for="roles">Typing Roles (comma-separated)</label>
+    <input type="text" name="roles" value="{{ content[4] }}" required>
+
+    <label for="image">Profile Image</label>
+    <input type="file" name="image" accept="image/*">
+    <input type="hidden" name="existing_image" value="{{ content[5] }}">
+    <div class="current-preview">Current: {{ content[5] }}</div>
+
+    <label for="resume">Resume File (PDF)</label>
+    <input type="file" name="resume" accept=".pdf">
+    <input type="hidden" name="existing_resume" value="{{ content[6] }}">
+    <div class="current-preview">Current: {{ content[6] }}</div>
+
+    <button type="submit"><i class="fas fa-save"></i> Save Changes</button>
+  </form>
+
+  <div class="back-link">
+    <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+  </div>
+{% endblock %}

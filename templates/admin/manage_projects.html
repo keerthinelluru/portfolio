@@ -1,0 +1,104 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Manage Projects{% endblock %}
+
+{% block content %}
+  <style>
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    input[type="file"] {
+      background: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #00c6ff;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .project-list {
+      margin-top: 40px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .project-item {
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .project-item h3 {
+      margin: 0 0 10px;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    .actions a {
+      color: cyan;
+      margin-right: 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .actions a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <h1>Manage Projects</h1>
+
+  <form method="POST" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Project Title" required>
+    <textarea name="description" placeholder="Project Description" rows="4" required></textarea>
+    <input type="text" name="link" placeholder="Project Link (optional)">
+    <input type="file" name="image" accept="image/*">
+    <button type="submit">Add Project</button>
+  </form>
+
+  <div class="project-list">
+    {% for project in projects %}
+      <div class="project-item">
+        <h3>{{ project[1] }}</h3>
+        <p>{{ project[2] }}</p>
+        {% if project[4] %}
+        <img src="{{ url_for('static', filename=project[4]) }}" style="max-width: 200px; border-radius: 8px;" />
+        {% endif %}
+        <div class="actions">
+          <a href="{{ url_for('edit_project', id=project[0]) }}">Edit</a>
+          <a href="{{ url_for('delete_project', id=project[0]) }}" onclick="return confirm('Delete this project?')">Delete</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Manage Skills{% endblock %}
+
+{% block content %}
+  <style>
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #ffcc70;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #12c2e9, #f64f59);
+    }
+
+    .skills-list {
+      max-width: 700px;
+      margin: 40px auto;
+    }
+
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .skill-item i {
+      font-size: 1.5rem;
+      margin-right: 10px;
+    }
+
+    .delete-btn {
+      background: #ff4b2b;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .delete-btn:hover {
+      background: #ff6a00;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .back-link a {
+      color: #1cb5e0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <h2>Manage Skills</h2>
+
+  <form method="POST">
+    <label for="name">Skill Name</label>
+    <input type="text" name="name" placeholder="e.g. HTML5" required>
+
+    <label for="icon_class">Font Awesome Icon Class</label>
+    <input type="text" name="icon_class" placeholder="e.g. fab fa-html5" required>
+
+    <button type="submit"><i class="fas fa-plus-circle"></i> Add Skill</button>
+  </form>
+
+  <div class="skills-list">
+    {% for skill in skills %}
+      <div class="skill-item">
+        <div><i class="{{ skill[2] }}"></i> {{ skill[1] }}</div>
+        <form action="{{ url_for('delete_skill', id=skill[0]) }}" method="POST" style="margin: 0;">
+          <button class="delete-btn" onclick="return confirm('Are you sure you want to delete this skill?')">Delete</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="back-link">
+    <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+  </div>
+{% endblock %}

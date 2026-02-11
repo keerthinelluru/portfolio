@@ -1,0 +1,64 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Edit About Section{% endblock %}
+
+{% block content %}
+  <style>
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    form {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+      color: #ffcc70;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #1CB5E0, #000851);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #12c2e9, #f64f59);
+      transform: scale(1.03);
+    }
+  </style>
+
+  <h2>Edit About Section</h2>
+  <form method="POST">
+    <label for="about_text">About Description</label>
+    <textarea name="about_text" rows="6" required>{{ about_text }}</textarea>
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}

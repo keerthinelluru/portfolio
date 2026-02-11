@@ -1,0 +1,229 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}Admin Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      color: white;
+    }
+
+    canvas#backgroundCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: -300px;
+      top: 0;
+      width: 250px;
+      height: 100%;
+      background: rgba(30, 30, 47, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.4);
+      padding-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      animation: slideIn 1s forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        left: 0;
+      }
+    }
+
+    .sidebar h2 {
+      color: #1cb5e0;
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+      font-weight: bold;
+    }
+
+    .sidebar a {
+      color: #ccc;
+      text-decoration: none;
+      margin: 12px 0;
+      font-weight: 600;
+      width: 100%;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .sidebar a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      background: linear-gradient(45deg, #1cb5e0, #ff416c, #1cb5e0);
+      background-size: 200% 200%;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .sidebar a:hover::before {
+      opacity: 1;
+      animation: borderPulse 2s infinite;
+    }
+
+    @keyframes borderPulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .sidebar a i {
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar a:hover i {
+      transform: scale(1.2) rotate(10deg);
+      color: #1cb5e0;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      padding: 40px;
+      z-index: 1;
+      position: relative;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .main-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .main-content::-webkit-scrollbar-thumb {
+      background-color: #444;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="backgroundCanvas"></canvas>
+
+<div class="sidebar">
+  <h2><i class="fas fa-user-circle"></i> Nelluru Keerthi</h2>
+  <a href="{{ url_for('edit_hero') }}"><i class="fas fa-user"></i> Hero</a>
+  <a href="{{ url_for('edit_about') }}"><i class="fas fa-info-circle"></i> About</a>
+  <a href="{{ url_for('manage_skills') }}"><i class="fas fa-tools"></i> Skills</a>
+  <a href="{{ url_for('manage_projects') }}"><i class="fas fa-project-diagram"></i> Projects</a>
+  <a href="{{ url_for('view_contacts') }}"><i class="fas fa-address-book"></i> Contacts</a>
+  <a href="{{ url_for('admin_logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<div class="main-content">
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+  const canvas = document.getElementById("backgroundCanvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const icons = ["💻", "⚙️", "🧠", "✨", "💡", "🔒", "📁", "🖥️", "🔧"];
+  const particles = [];
+  const stars = [];
+
+  // Generate icons falling
+  for (let i = 0; i < 50; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      icon: icons[Math.floor(Math.random() * icons.length)],
+      size: Math.random() * 20 + 12,
+      speed: Math.random() * 1 + 0.5,
+    });
+  }
+
+  // Generate background sparkles
+  for (let i = 0; i < 80; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      radius: Math.random() * 2,
+      dx: Math.random() * 0.4 - 0.2,
+      dy: Math.random() * 0.4 - 0.2,
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Sparkles
+    ctx.fillStyle = "rgba(255,255,255,0.3)";
+    stars.forEach(s => {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      s.x += s.dx;
+      s.y += s.dy;
+
+      if (s.x < 0 || s.x > canvas.width) s.dx *= -1;
+      if (s.y < 0 || s.y > canvas.height) s.dy *= -1;
+    });
+
+    // Floating icons
+    particles.forEach(p => {
+      ctx.font = `${p.size}px Poppins`;
+      ctx.fillStyle = "#00ffff";
+      ctx.fillText(p.icon, p.x, p.y);
+
+      p.y += p.speed;
+      if (p.y > canvas.height + 30) {
+        p.y = -30;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  // Resize canvas dynamically
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>

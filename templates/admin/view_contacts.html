@@ -1,0 +1,54 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block title %}Contact Messages - Admin{% endblock %}
+
+{% block content %}
+  <style>
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    th {
+      background-color: #394867;
+      text-align: left;
+    }
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+
+  <h2>Contact Form Submissions</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for contact in contacts %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ contact[1] }}</td>
+        <td>{{ contact[2] }}</td>
+        <td>{{ contact[3] }}</td>
+        <td>{{ contact[4] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
